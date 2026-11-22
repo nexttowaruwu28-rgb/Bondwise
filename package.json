@@ -1,0 +1,7 @@
+{
+  "name": "bondwise",
+  "version": "1.0.0",
+  "description": "BONDWISE – E-LKPD Ikatan Kimia kelas XI",
+  "scripts": { "start": "node server.js" },
+  "license": "UNLICENSED"
+}
