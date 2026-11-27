@@ -364,3 +364,26 @@ code{background:var(--white);padding:2px 6px;border-radius:6px;font-size:.88em}
 .err{color:var(--coral);font-weight:600;font-size:.9rem}
 .err:empty{display:none}
 .field .err:empty{display:block}
+
+/* ===== Podium peringkat 1-3 ===== */
+.podium{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:8px;margin:14px 0 18px}
+.pod{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.pod-crown{width:34px;height:34px;margin-bottom:-4px;animation:bob 2s ease-in-out infinite}
+.pod-av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--line);font:800 1.2rem var(--font-head);color:var(--green-dark)}
+.pod.r1 .pod-av{width:64px;height:64px;border-color:var(--gold);font-size:1.5rem}
+.pod.r2 .pod-av{border-color:#b7c7c0}
+.pod.r3 .pod-av{border-color:#e7a27f}
+.pod.me .pod-av{box-shadow:0 0 0 4px rgba(244,201,93,.55)}
+.pod-nm{margin-top:6px;max-width:100%;font-weight:700;font-size:.88rem;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pod.me .pod-nm{color:var(--emerald)}
+.pod-pt{margin-bottom:6px;font-size:.78rem;color:var(--muted)}
+.pod-bar{width:100%;display:grid;place-items:center;border-radius:14px 14px 0 0;transform-origin:bottom;animation:podrise .7s cubic-bezier(.2,1.2,.4,1) both}
+.pod-bar b{font:800 1.8rem var(--font-head);color:var(--green-dark)}
+.pod.r1 .pod-bar{height:120px;background:linear-gradient(180deg,#f8da8c,var(--gold))}
+.pod.r2 .pod-bar{height:88px;background:linear-gradient(180deg,#dfe8e3,#c4d3cb)}
+.pod.r3 .pod-bar{height:64px;background:linear-gradient(180deg,#f4c3a8,#e7a27f)}
+.pod.right .pod-bar{animation-delay:.1s}.pod.left .pod-bar{animation-delay:.25s}.pod.mid .pod-bar{animation-delay:.4s}
+.pod.empty{opacity:.45}
+@keyframes podrise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@media (max-width:480px){.pod-av{width:44px;height:44px;font-size:1rem}.pod.r1 .pod-av{width:54px;height:54px}.pod-nm{font-size:.8rem}.pod-bar b{font-size:1.5rem}}
