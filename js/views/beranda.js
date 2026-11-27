@@ -31,7 +31,7 @@ let berandaRole = 'siswa';
 const LOCAL_HINT = 'Kode kelas tidak ditemukan di browser ini. Mode perangkat ini hanya mengenali kelas yang dibuat di browser dan alamat yang sama (127.0.0.1 berbeda dengan localhost, dan jendela InPrivate atau browser lain terpisah). Agar kode berlaku di semua perangkat, jalankan node server.js.';
 const modeNoteHTML = chk => chk.mode === 'local'
   ? '<div class="key note"><b>Mode perangkat ini</b><p>Server kelas tidak terdeteksi, jadi data kelas dan peringkat hanya tersimpan di browser ini. Untuk kelas lintas perangkat, jalankan <code>node server.js</code> atau pasang server cloud (lihat PANDUAN-PUBLIKASI.md).</p></div>'
-  : chk.ok ? `<p class="vis-cap">Terhubung ke server kelas${chk.mode === 'cloud' ? ' (Google)' : ''}. Kode kelas berlaku di semua perangkat.</p>`
+  : chk.ok ? ''
   : `<div class="key note"><b>Server kelas tidak terjangkau</b><p>Periksa koneksi internet. ${chk.mode === 'cloud' ? 'Jika baru dipasang, pastikan alamat di js/config.js benar dan penerapan (deploy) Apps Script diatur untuk "Siapa saja".' : 'Pastikan server.js masih berjalan.'}</p></div>`;
 
 function authLost() {
@@ -44,7 +44,6 @@ function roleForm(role) {
   const nama = (id, label) => `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="nama" autocomplete="name" maxlength="60"><div class="err" id="e-nama"></div></div>`;
   if (role === 'guru') return `<form id="f-role" novalidate>${nama('g-nama', 'Nama guru')}
     <div class="field"><label for="g-pin">PIN (4 sampai 8 angka)</label><input id="g-pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8"><div class="err" id="e-pin"></div></div>
-    <div class="field"><label for="g-kode">Kode pendaftaran guru <small style="font-weight:400;color:var(--muted)">(hanya untuk akun baru, jika diminta)</small></label><input id="g-kode" name="secret" autocomplete="off" maxlength="40"><div class="err" id="e-secret"></div></div>
     <p class="vis-cap">Pertama kali masuk dengan nama dan PIN ini, akun dibuat otomatis. Ingat PIN-nya untuk masuk lagi.</p>
     <div class="err" id="e-form"></div><button class="btn btn-primary" type="submit">Masuk sebagai guru</button></form>`;
   if (role === 'siswa') return `<form id="f-role" novalidate>${nama('s-nama', 'Nama lengkap')}
@@ -63,7 +62,7 @@ function bindRoleForm(root, ctx) {
   const setErr = (id, m) => { const e = root.querySelector('#' + id); if (e) e.textContent = m || ''; };
   f.addEventListener('submit', async e => {
     e.preventDefault();
-    ['e-nama', 'e-pin', 'e-kode', 'e-secret', 'e-form'].forEach(i => setErr(i, ''));
+    ['e-nama', 'e-pin', 'e-kode', 'e-form'].forEach(i => setErr(i, ''));
     const v = Object.fromEntries(new FormData(f).entries()), nama = (v.nama || '').trim();
     if (nama.length < 2) { setErr('e-nama', 'Isi nama, minimal 2 huruf.'); return; }
     if (berandaRole === 'tamu') {
@@ -73,9 +72,9 @@ function bindRoleForm(root, ctx) {
     const btn = f.querySelector('button[type=submit]'), label = btn.textContent;
     btn.disabled = true; btn.textContent = 'Memeriksa…';
     if (berandaRole === 'guru') {
-      const r = await Api.call('teacherLogin', { name: nama, pin: v.pin || '', secret: v.secret || '' });
+      const r = await Api.call('teacherLogin', { name: nama, pin: v.pin || '' });
       if (r.ok) { Store.setProfile({ role:'guru', nama:r.teacher.name, token:r.token, kelas:'', absen:'', sekolah:'' }); Store.update(s => { s.selClass = ''; }); ctx.navigate('beranda', true); return; }
-      setErr(/Kode pendaftaran/.test(r.error || '') ? 'e-secret' : /PIN/.test(r.error || '') ? 'e-pin' : 'e-form', r.error);
+      setErr(/PIN/.test(r.error || '') ? 'e-pin' : 'e-form', r.error);
     } else {
       const kode = (v.kode || '').trim().toUpperCase();
       if (kode.length < 4) setErr('e-kode', 'Isi kode kelas dari gurumu.');
