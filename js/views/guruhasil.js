@@ -46,8 +46,17 @@ async function fillStudentBoard(el) {
   await ClassSync.flush();
   const r = await Api.call('leaderboard', { code: p.classCode, sid: p.sid });
   if (!r.ok) { el.innerHTML = head + `<p class="vis-cap">${esc(r.error)}</p>`; return; }
-  const me = r.me, top = r.rows.slice(0, 15), li = x => `<li class="${x.me ? 'me' : ''}"><span class="rk">${x.rank}</span><span class="nm">${esc(x.name)}${x.me ? ' (kamu)' : ''}</span><span class="pt">${x.total}</span></li>`;
+  const me = r.me, rows = r.rows;
+  const li = x => `<li class="${x.me ? 'me' : ''}"><span class="rk">${x.rank}</span><span class="nm">${esc(x.name)}${x.me ? ' (kamu)' : ''}</span><span class="pt">${x.total}</span></li>`;
+  const crown = '<svg class="pod-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z" fill="#F4C95D" stroke="#123C35" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  /* Podium: tiga teratas (urutan kiri-tengah-kanan = peringkat 2, 1, 3). Tinggi dan warna mengikuti nomor peringkat. */
+  const slot = (x, pos, want) => x
+    ? `<div class="pod ${pos} r${Math.min(x.rank, 3)}${x.me ? ' me' : ''}">${x.rank === 1 ? crown : ''}<div class="pod-av">${esc((String(x.name).trim()[0] || '?').toUpperCase())}</div><div class="pod-nm">${esc(x.name)}${x.me ? ' (kamu)' : ''}</div><div class="pod-pt">${x.total} poin</div><div class="pod-bar"><b>${x.rank}</b></div></div>`
+    : `<div class="pod ${pos} r${want} empty"><div class="pod-av">–</div><div class="pod-nm">belum ada</div><div class="pod-bar"><b>${want}</b></div></div>`;
+  const podium = `<div class="podium" role="group" aria-label="Tiga peringkat teratas">${slot(rows[1], 'left', 2)}${slot(rows[0], 'mid', 1)}${slot(rows[2], 'right', 3)}</div>`;
+  /* Peringkat 4 dan seterusnya tetap berupa daftar */
+  const rest = rows.slice(3, 15), meListed = rows.slice(0, 15).some(x => x.me);
+  const list = rest.length || !meListed ? `<ol class="board-list">${rest.map(li).join('')}${meListed ? '' : '<li class="gap">…</li>' + li(me)}</ol>` : '';
   el.innerHTML = head + `<div class="rank-hero"><b>#${me.rank}</b><span>dari ${r.count} siswa · total ${me.total} poin</span></div>` +
-    (r.showBoard ? `<ol class="board-list">${top.map(li).join('')}${top.some(x => x.me) ? '' : '<li class="gap">…</li>' + li(me)}</ol>`
-                 : '<p class="vis-cap">Gurumu menyembunyikan daftar peringkat. Hanya peringkatmu yang ditampilkan.</p>');
+    (r.showBoard ? podium + list : '<p class="vis-cap">Gurumu menyembunyikan daftar peringkat. Hanya peringkatmu yang ditampilkan.</p>');
 }
