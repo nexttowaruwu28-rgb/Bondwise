@@ -46,8 +46,7 @@ function renderMateri(root, ctx, id) {
       <ul class="plain">${mis.indicators.map(i => `<li>${i}</li>`).join('')}</ul></section>
     ${secs}
     <section class="card"><h3>Ringkasan</h3><ul class="plain">${m.summary.map(s => `<li>${s}</li>`).join('')}</ul></section>
-    <section class="card refs"><h3>Sumber rujukan</h3><ol>${m.refs.map(r => `<li>${r}</li>`).join('')}</ol>
-      <p class="vis-cap">Materi disusun ulang dengan bahasa sendiri untuk E-LKPD ini. Untuk uraian lengkap, rujuk buku di atas atau buku paket yang dipakai di sekolahmu (nomor bab dan halaman dapat berbeda pada edisi lain).</p></section>
+    <section class="card refs"><h3>Sumber rujukan</h3><ol>${m.refs.map(r => `<li>${r}</li>`).join('')}</ol></section>
     <section class="card done-card">${Store.role() === 'guru' ? '<h3>Mode guru</h3><p>Anda membaca materi ini sebagai referensi.</p><div class="btn-row" style="justify-content:center"><button class="btn btn-ghost" data-go="materi">Daftar materi</button></div>' : read
       ? `<h3>Materi sudah ditandai selesai dibaca</h3><p>Kamu siap mengerjakan misi.</p>
          <div class="btn-row" style="justify-content:center"><button class="btn btn-primary" data-go="${id}">Mulai misi</button><button class="btn btn-ghost" data-go="materi">Daftar materi</button></div>`
