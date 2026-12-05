@@ -387,6 +387,7 @@ code{background:var(--white);padding:2px 6px;border-radius:6px;font-size:.88em}
 @keyframes podrise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes bob{50%{transform:translateY(-4px)}}
 @media (max-width:480px){.pod-av{width:44px;height:44px;font-size:1rem}.pod.r1 .pod-av{width:54px;height:54px}.pod-nm{font-size:.8rem}.pod-bar b{font-size:1.5rem}}
+
 /* ===== Final Boss · Fase 1 (Rakit Senyawa dan Elektron) ===== */
 .f1-task{margin-top:14px}
 .drag-src{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
@@ -418,3 +419,12 @@ code{background:var(--white);padding:2px 6px;border-radius:6px;font-size:.88em}
 .e-slot{width:32px;height:32px;border-radius:50%;border:2px dashed var(--line)}
 .atom-cap{font-size:.82rem;color:var(--muted)}
 .ion-tag{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:999px;background:var(--green-dark);color:#fff;font:700 .9rem var(--font-head)}
+
+.f1-list{list-style:none}
+.f1-list li{display:flex;align-items:center;gap:10px;margin:6px 0}
+
+/* ===== Final Boss · Fase 2 (Struktur Lewis dan Kepolaran) ===== */
+.bf2-svg{display:block;width:100%;max-width:340px;height:auto;margin:14px auto 6px}
+.bf2-svg .slot{cursor:pointer}
+.bf2-svg .slot:focus-visible{outline:none}
+.bf2-check{margin-top:14px}
