@@ -48,7 +48,8 @@ function renderDashboard(root, ctx) {
         <p>${bossOpen
           ? 'Gabungkan ketiga jenis ikatan dalam 5 soal terakhir.'
           : `Selesaikan ${MISSIONS.length - coreDone} misi lagi untuk membuka Final Boss.`}</p>
-          <button class="link-btn" data-go="boss-f1">Pratinjau Fase 1: Rakit Senyawa dan Elektron</button>
+        <button class="link-btn" data-go="boss-f1">Pratinjau Fase 1: Rakit Senyawa dan Elektron</button>
+        <button class="link-btn" data-go="boss-f2">Pratinjau Fase 2: Struktur Lewis dan Kepolaran</button>
       </div>
       <button class="btn btn-primary" data-go="boss" ${bossOpen ? '' : 'disabled'}>${((Store.get().sessions || {}).boss || {}).recorded === false ? 'Lanjutkan Final Boss' : bossDone ? 'Lihat hasil Final Boss' : 'Hadapi Final Boss'}</button>
     </article>`;
