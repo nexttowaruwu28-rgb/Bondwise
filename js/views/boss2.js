@@ -142,27 +142,37 @@ function bf2CheckLewis() {
 }
 
 /* ---------- Bagian B: laboratorium kepolaran ---------- */
+/* Panah dipol: batang tebal dengan halo putih, kepala segitiga besar di ujung yang menuju atom lebih elektronegatif.
+   Digambar di atas ikatan dan sasaran klik, dengan pointer-events none agar ketukan tetap masuk ke sasaran. */
 function bf2ArrowSVG(mol, k, dir) {
   const [a, b] = mol.bonds[k];
   const p = mol.atoms[a], q = mol.atoms[b];
   const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
   const target = dir === 1 ? p : q;
   const dx = target.x - mx, dy = target.y - my, L = Math.hypot(dx, dy);
-  const ux = dx / L, uy = dy / L, len = 22;
-  const tx = mx + ux * len, ty = my + uy * len;
+  const ux = dx / L, uy = dy / L;
+  const half = 16, headLen = 13, headW = 8;
+  const tx = mx + ux * half, ty = my + uy * half;          // ujung panah
+  const bx = mx - ux * half, by = my - uy * half;          // pangkal panah (tanda +)
+  const nx = tx - ux * headLen, ny = ty - uy * headLen;    // pangkal kepala
   const px = -uy, py = ux;
-  const head = `${tx},${ty} ${tx - ux * 9 + px * 5},${ty - uy * 9 + py * 5} ${tx - ux * 9 - px * 5},${ty - uy * 9 - py * 5}`;
-  return `<line x1="${mx - ux * len}" y1="${my - uy * len}" x2="${tx}" y2="${ty}" stroke="#E76F51" stroke-width="4" stroke-linecap="round"/><polygon points="${head}" fill="#E76F51"/>`;
+  const head = `${tx},${ty} ${nx + px * headW},${ny + py * headW} ${nx - px * headW},${ny - py * headW}`;
+  const shaft = `M${bx},${by} L${nx},${ny}`;
+  return `<g pointer-events="none">
+    <path d="${shaft}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+    <path d="${shaft}" fill="none" stroke="#E76F51" stroke-width="5" stroke-linecap="round"/>
+    <polygon points="${head}" fill="#E76F51" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+  </g>`;
 }
 function bf2LabSVG(mol, done) {
   const A = mol.atoms;
   const bonds = mol.bonds.map(([a, b], k) => {
     const p = A[a], q = A[b], mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
     const arrow = BF2.arrows[k] ? bf2ArrowSVG(mol, k, BF2.arrows[k]) : '';
-    const hit = done ? '' : `<g class="slot" data-arrow="${k}" role="button" tabindex="0" aria-label="Ikatan ${p.s}-${q.s}"><circle cx="${mx}" cy="${my}" r="14" fill="#fff" stroke="#198B70" stroke-width="2" stroke-dasharray="${BF2.arrows[k] ? '0' : '3 3'}"/></g>`;
-    return `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#123C35" stroke-width="3"/>${arrow}${hit}`;
+    const hit = done ? '' : `<g class="slot" data-arrow="${k}" role="button" tabindex="0" aria-label="Ikatan ${p.s}-${q.s}"><circle cx="${mx}" cy="${my}" r="16" fill="transparent" stroke="#198B70" stroke-width="2" stroke-dasharray="${BF2.arrows[k] ? '0' : '3 3'}"/></g>`;
+    return `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#123C35" stroke-width="3"/>${hit}${arrow}`;
   }).join('');
-  const atoms = A.map(a => `<circle cx="${a.x}" cy="${a.y}" r="17" fill="${BF2_ELC[a.s]}"/><text x="${a.x}" y="${a.y + 5}" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="14" fill="${BF2_TXT[a.s]}">${a.s}</text>`).join('');
+  const atoms = A.map(a => `<circle cx="${a.x}" cy="${a.y}" r="17" fill="${BF2_ELC[a.s]}"/><text x="${a.x}" y="${a.y + 5}" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="${a.s.length > 1 ? 11 : 14}" fill="${BF2_TXT[a.s]}">${a.s}</text>`).join('');
   return `<svg class="bf2-svg" viewBox="0 0 200 170" role="img" aria-label="Bentuk ${mol.name}">${bonds}${atoms}</svg>`;
 }
 
@@ -182,7 +192,7 @@ function bf2LabHTML() {
   return `<section class="card f1-task">
     <p class="q-ind">Bagian B · Laboratorium Kepolaran · soal ${BF2.ai + 1} dari ${BOSS_F2.N_LAB} (maks. 5 poin)</p>
     <h2 class="q-text">Gambar panah dipol pada <b>${mol.name}</b>, lalu tentukan polar atau nonpolar</h2>
-    <p class="vis-cap">Ketuk garis ikatan untuk memilih arah panah: sekali ketuk menuju atom kiri atau atas, dua kali menuju atom kanan atau bawah, tiga kali menghapus. Panah menuju atom yang lebih elektronegatif. Bentuk molekul: ${mol.shape}.</p>
+    <p class="vis-cap">Ketuk titik di tengah setiap ikatan untuk memilih arah panah. Ketuk sekali untuk satu arah, dua kali untuk arah sebaliknya, tiga kali untuk menghapus. Ujung panah harus menuju atom yang lebih elektronegatif. Bentuk molekul: ${mol.shape}.</p>
     ${bf2LabSVG(mol, BF2.aDone)}
     <p class="vis-cap">Keelektronegatifan: ${en}</p>
     ${BF2.aDone ? '' : `<div class="btn-row">${decBtn('polar')}${decBtn('nonpolar')}</div>
