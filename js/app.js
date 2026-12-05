@@ -39,11 +39,12 @@ const VIEWS = {
   logam: (r, c) => renderMisi(r, c, 'logam'),
   boss: (r, c) => renderMisi(r, c, 'boss'),
   'boss-f1': renderBossF1,
+  'boss-f2': renderBossF2,
   hasil: (r, c) => Store.role() === 'guru' ? renderGuruHasil(r, c) : renderHasil(r, c),
   kelas: renderKelas
 };
 const STAGE = {};
-const TITLES = { petunjuk:'Petunjuk permainan', dashboard:'Dashboard misi', ion:'Misi ikatan ion', kovalen:'Misi ikatan kovalen', logam:'Misi ikatan logam', boss:'Final Boss', hasil:'Hasil dan refleksi', 'boss-f1':'Final Boss · Fase 1' };
+const TITLES = { petunjuk:'Petunjuk permainan', dashboard:'Dashboard misi', ion:'Misi ikatan ion', kovalen:'Misi ikatan kovalen', logam:'Misi ikatan logam', boss:'Final Boss', hasil:'Hasil dan refleksi', 'boss-f1':'Final Boss · Fase 1', 'boss-f2':'Final Boss · Fase 2' };
 
 const root = document.getElementById('view');
 let currentId = 'beranda';
