@@ -1,16 +1,23 @@
 /* data/boss2.js – Final Boss Fase 2 (Gambar): Struktur Lewis dan Laboratorium Kepolaran.
    Data dan penilaian murni tanpa DOM, sehingga bisa diuji dengan Node.
    Aturan sama dengan Fase 1: satu kali periksa per soal. Jawaban yang diperiksa langsung ditutup (hangus bila 0 poin).
-   Skor Fase 2 maksimal 35: Struktur Lewis 4 molekul x 5 = 20, Laboratorium Kepolaran 3 soal x 5 = 15. */
+   Bank soal: 8 molekul Lewis dan 10 molekul laboratorium, semuanya dari materi. Tiap sesi mengambil 4 Lewis dan 3 laboratorium secara acak.
+   Skor Fase 2 maksimal 35: Struktur Lewis 4 soal x 5 = 20, Laboratorium Kepolaran 3 soal x 5 = 15. */
 const BOSS_F2 = (() => {
-  const MAX_LEWIS = 20, MAX_LAB = 15, N_LAB = 3;
+  const N_LEWIS = 4, N_LAB = 3;
+  const MAX_LEWIS = 20, MAX_LAB = 15;
   const VAL = { H:1, C:4, N:5, O:6, F:7, Cl:7, B:3 };
   const EN  = { H:2.20, C:2.55, N:3.04, O:3.44, F:3.98, Cl:3.16, B:2.04 };
   const SUBD = { '0':'₀', '1':'₁', '2':'₂', '3':'₃', '4':'₄', '5':'₅', '6':'₆', '7':'₇', '8':'₈', '9':'₉' };
   const sub = n => (n > 1 ? String(n).split('').map(d => SUBD[d]).join('') : '');
 
+  /* Ruang pasangan bebas untuk satu halogen yang berikatan ke kiri (atom di x=70 atau 130). Dipakai ulang agar bentuknya seragam. */
+  const hal = (i, x, y, dir) => (dir === 'L'
+    ? [{ id:`${i}1`, atom:i, x, y:24 }, { id:`${i}2`, atom:i, x, y:136 }, { id:`${i}3`, atom:i, x:x - 48, y:80 }, { id:`${i}4`, atom:i, x:x - 34, y:40 }]
+    : [{ id:`${i}1`, atom:i, x, y:24 }, { id:`${i}2`, atom:i, x, y:136 }, { id:`${i}3`, atom:i, x:x + 50, y:80 }, { id:`${i}4`, atom:i, x:x + 36, y:40 }]);
+
   /* Struktur Lewis. Kerangka sudah disediakan; siswa menaruh PEI (garis) dan PEB (pasangan titik) di ruang sekitar atom.
-     lone = ruang kandidat pasangan bebas (PEB) untuk tiap atom. */
+     lone = ruang kandidat pasangan bebas (PEB) untuk tiap atom. Satu ruang ekstra tiap atom berfungsi sebagai pengecoh. */
   const LEWIS = [
     { id:'H2O', name:'H₂O', center:'O',
       atoms:[{ s:'O', x:100, y:78 }, { s:'H', x:56, y:128 }, { s:'H', x:144, y:128 }],
@@ -31,10 +38,31 @@ const BOSS_F2 = (() => {
       atoms:[{ s:'H', x:50, y:80 }, { s:'Cl', x:130, y:80 }],
       bonds:[[0, 1]],
       lone:[{ id:'Cl1', atom:1, x:130, y:24 }, { id:'Cl2', atom:1, x:130, y:136 }, { id:'Cl3', atom:1, x:180, y:80 }, { id:'Cl4', atom:1, x:164, y:40 }],
-      explain:'Klorin memiliki 1 ikatan dan 3 pasangan bebas, sehingga 1 PEI dan 3 PEB. Klorin mencapai oktet, dan H mencapai duplet.' }
+      explain:'Klorin memiliki 1 ikatan dan 3 pasangan bebas, sehingga 1 PEI dan 3 PEB. Klorin mencapai oktet, dan H mencapai duplet.' },
+    { id:'HF', name:'HF', center:'F',
+      atoms:[{ s:'H', x:50, y:80 }, { s:'F', x:130, y:80 }],
+      bonds:[[0, 1]],
+      lone:[{ id:'F1', atom:1, x:130, y:24 }, { id:'F2', atom:1, x:130, y:136 }, { id:'F3', atom:1, x:180, y:80 }, { id:'F4', atom:1, x:164, y:40 }],
+      explain:'Fluorin memiliki 1 ikatan dan 3 pasangan bebas, sehingga 1 PEI dan 3 PEB. Fluorin mencapai oktet, dan H mencapai duplet.' },
+    { id:'H2', name:'H₂', center:'H',
+      atoms:[{ s:'H', x:70, y:80 }, { s:'H', x:130, y:80 }],
+      bonds:[[0, 1]],
+      lone:[],
+      explain:'Setiap H berbagi 1 pasangan elektron, sehingga 1 PEI dan 0 PEB. Tiap H mencapai duplet.' },
+    { id:'Cl2', name:'Cl₂', center:'Cl',
+      atoms:[{ s:'Cl', x:70, y:80 }, { s:'Cl', x:130, y:80 }],
+      bonds:[[0, 1]],
+      lone:[...hal(0, 70, 80, 'L'), ...hal(1, 130, 80, 'R')],
+      explain:'Tiap klorin memiliki 1 ikatan dan 3 pasangan bebas, sehingga 1 PEI dan 3 PEB per atom. Tiap Cl mencapai oktet.' },
+    { id:'F2', name:'F₂', center:'F',
+      atoms:[{ s:'F', x:70, y:80 }, { s:'F', x:130, y:80 }],
+      bonds:[[0, 1]],
+      lone:[...hal(0, 70, 80, 'L'), ...hal(1, 130, 80, 'R')],
+      explain:'Tiap fluorin memiliki 1 ikatan dan 3 pasangan bebas, sehingga 1 PEI dan 3 PEB per atom. Tiap F mencapai oktet.' }
   ];
 
-  /* Laboratorium kepolaran. bonds: [atomA, atomB]. Panah 1 = menuju atomA, 2 = menuju atomB. */
+  /* Laboratorium kepolaran. bonds: [atomA, atomB]. Panah 1 = menuju atomA, 2 = menuju atomB.
+     Semua molekul di bawah berbentuk dari materi. Panah yang benar selalu menuju atom yang lebih elektronegatif. */
   const LAB = [
     { id:'CO2', name:'CO₂', shape:'linear, simetris', polar:false,
       atoms:[{ s:'O', x:28, y:80 }, { s:'C', x:100, y:80 }, { s:'O', x:172, y:80 }],
@@ -47,14 +75,32 @@ const BOSS_F2 = (() => {
       bonds:[[0, 1], [0, 2]] },
     { id:'NH3', name:'NH₃', shape:'piramida, tidak simetris', polar:true,
       atoms:[{ s:'N', x:100, y:58 }, { s:'H', x:46, y:126 }, { s:'H', x:100, y:138 }, { s:'H', x:154, y:126 }],
-      bonds:[[0, 1], [0, 2], [0, 3]] }
+      bonds:[[0, 1], [0, 2], [0, 3]] },
+    { id:'HCl', name:'HCl', shape:'linear, tidak simetris', polar:true,
+      atoms:[{ s:'H', x:50, y:80 }, { s:'Cl', x:130, y:80 }],
+      bonds:[[0, 1]] },
+    { id:'HF', name:'HF', shape:'linear, tidak simetris', polar:true,
+      atoms:[{ s:'H', x:50, y:80 }, { s:'F', x:130, y:80 }],
+      bonds:[[0, 1]] },
+    { id:'Cl2', name:'Cl₂', shape:'linear, simetris', polar:false,
+      atoms:[{ s:'Cl', x:70, y:80 }, { s:'Cl', x:130, y:80 }],
+      bonds:[[0, 1]] },
+    { id:'CH4', name:'CH₄', shape:'tetrahedral, simetris', polar:false,
+      atoms:[{ s:'C', x:100, y:80 }, { s:'H', x:100, y:22 }, { s:'H', x:100, y:138 }, { s:'H', x:38, y:80 }, { s:'H', x:162, y:80 }],
+      bonds:[[0, 1], [0, 2], [0, 3], [0, 4]] },
+    { id:'CCl4', name:'CCl₄', shape:'tetrahedral, simetris', polar:false,
+      atoms:[{ s:'C', x:100, y:80 }, { s:'Cl', x:100, y:22 }, { s:'Cl', x:100, y:138 }, { s:'Cl', x:38, y:80 }, { s:'Cl', x:162, y:80 }],
+      bonds:[[0, 1], [0, 2], [0, 3], [0, 4]] },
+    { id:'CHCl3', name:'CHCl₃', shape:'tetrahedral, tidak simetris', polar:true,
+      atoms:[{ s:'C', x:100, y:80 }, { s:'H', x:100, y:22 }, { s:'Cl', x:100, y:138 }, { s:'Cl', x:38, y:80 }, { s:'Cl', x:162, y:80 }],
+      bonds:[[0, 1], [0, 2], [0, 3], [0, 4]] }
   ];
 
   const shuffle = (a, rng) => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
 
-  /* Satu sesi: semua 4 soal Lewis dalam urutan acak, dan 3 dari 4 soal laboratorium. */
+  /* Satu sesi: N_LEWIS soal Lewis dan N_LAB soal laboratorium, semuanya diambil acak dari bank. */
   function buildSet(rng = Math.random) {
-    return { lewis: shuffle(LEWIS, rng), lab: shuffle(LAB, rng).slice(0, N_LAB) };
+    return { lewis: shuffle(LEWIS, rng).slice(0, N_LEWIS), lab: shuffle(LAB, rng).slice(0, N_LAB) };
   }
 
   /* Pasangan bebas yang dibutuhkan atom: (kebutuhan elektron - 2 x jumlah ikatan) / 2. Kebutuhan: H 2 (duplet), lainnya 8 (oktet). */
@@ -126,7 +172,7 @@ const BOSS_F2 = (() => {
   }
 
   const api = {
-    MAX_LEWIS, MAX_LAB, N_LAB, VAL, EN, sub, LEWIS, LAB,
+    MAX_LEWIS, MAX_LAB, N_LEWIS, N_LAB, VAL, EN, sub, LEWIS, LAB,
     buildSet, needLone, totalValence, evalLewis, expectedPei, expectedPeb,
     correctArrow, resultant, evalLab
   };
