@@ -56,7 +56,7 @@ function bf3CaseHTML() {
       <button class="btn btn-primary" id="f3-c-check">Periksa jawaban</button>
       <button class="btn btn-ghost" id="f3-c-hint">${BF3.cHint ? 'Sembunyikan petunjuk' : 'Petunjuk'}</button>
     </div>`}
-    ${BF3.cHint && !BF3.cDone ? `<div class="hint-box"><b>Petunjuk</b><p>Ikatan ion memberi titik leleh tinggi dan lelehannya menghantarkan listrik. Senyawa kovalen memiliki gaya antarmolekul yang lemah. Logam memiliki elektron bebas.</p></div>` : ''}
+    ${BF3.cHint && !BF3.cDone ? `<div class="hint-box"><b>Petunjuk</b><p>Urutkan pertanyaannya: (1) Apakah padatannya menghantarkan listrik? Jika ya, kemungkinan logam. (2) Jika tidak, apakah lelehan atau larutannya menghantarkan? Jika ya, kemungkinan ion. (3) Jika tidak keduanya dan titik lelehnya rendah, kemungkinan kovalen.</p></div>` : ''}
     ${check}${BF3.cFb ? bf3Feedback(BF3.cFb) : ''}${BF3.cDone ? `<p class="vis-cap">${c.explain}</p>` : ''}${next}
   </section>`;
 }
@@ -105,8 +105,8 @@ function bf3TaskHTML() {
       <button class="btn btn-ghost" id="f3-t-hint">${BF3.tHint ? 'Sembunyikan petunjuk' : 'Petunjuk'}</button>
     </div>`;
   const hint = BF3.tHint && !BF3.tDone ? `<div class="hint-box"><b>Petunjuk</b><p>${t.kind === 'sort'
-    ? 'Bandingkan titik leleh. Ikatan logam melemah jika jari-jari atom bertambah dan elektron valensi berkurang. Ikatan ion membuat titik leleh sangat tinggi.'
-    : 'Senyawa ion dibentuk logam dan nonlogam. Senyawa kovalen dibentuk nonlogam. Logam ditulis sebagai unsur tunggal.'}</p></div>` : '';
+    ? 'Mulai dari zat dengan nilai titik leleh paling ekstrem (paling tinggi jika soal meminta tertinggi). Isi posisi 1 dulu, lalu cari nilai berikutnya. Ingat, ikatan ion membuat titik leleh sangat tinggi.'
+    : 'Mulai dari yang paling pasti: logam + nonlogam (contoh NaCl, MgO) = ion; nonlogam + nonlogam (contoh CH₄, CCl₄) = kovalen; unsur logam tunggal (Mg, Al) = logam.'}</p></div>` : '';
   const next = BF3.tDone
     ? `<div class="btn-row"><button class="btn btn-primary" id="f3-t-next">${BF3.ti === BOSS_F3.N_TASK - 1 ? 'Lihat hasil Fase 3' : 'Soal berikutnya'}</button></div>` : '';
   const ex = BF3.tDone ? `<p class="vis-cap">${t.explain}</p>` : '';
