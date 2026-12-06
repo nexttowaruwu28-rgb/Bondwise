@@ -289,8 +289,7 @@ function bf1Bind(root) {
       Object.assign(BF1, { eSel: null, eFb: null, eHint: false, eFinished: false });
     } else {
       BF1.stage = 'selesai';
-      const total = bf1Total(), prev = (Store.get().bossF1 || {}).best || 0;
-      Store.update(s => { s.bossF1 = { best: Math.max(prev, total), updatedAt: Date.now() }; });
+      bossRecordPhase('bossF1', bf1Total());
       Sound.play('win');
     }
     bf1Render();
