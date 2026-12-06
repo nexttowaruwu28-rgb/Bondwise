@@ -15,6 +15,12 @@ function renderDashboard(root, ctx) {
   const coreDone = MISSIONS.filter(m => missionStatus(m.id).done).length;
   const bossOpen = coreDone === MISSIONS.length;
   const bossDone = missionStatus('boss').done;
+  const bossPhaseRow = (key, max, title, route, open) => {
+    const r = Store.get()[key] || {};
+    const label = r.attempts ? 'Ulangi' : 'Mulai';
+    return `<li><span>${title}</span> <span class="muted">${r.best || 0}/${max}</span>
+      <button class="btn btn-ghost" data-go="${route}" ${open ? '' : 'disabled'}>${label}</button></li>`;
+  };
   const pct = Math.round(Store.completedCount() / 4 * 100);
 
   const cards = MISSIONS.map(m => {
@@ -46,12 +52,15 @@ function renderDashboard(root, ctx) {
         <span class="badge gold">${bossOpen ? 'Terbuka' : 'Terkunci'}</span>
         <h3>Final Boss</h3>
         <p>${bossOpen
-          ? 'Gabungkan ketiga jenis ikatan dalam 5 soal terakhir.'
+          ? 'Tiga fase berurutan. Skor Final Boss (maks. 100) adalah jumlah skor terbaik tiap fase.'
           : `Selesaikan ${MISSIONS.length - coreDone} misi lagi untuk membuka Final Boss.`}</p>
-        <button class="link-btn" data-go="boss-f1">Pratinjau Fase 1: Rakit Senyawa dan Elektron</button>
-        <button class="link-btn" data-go="boss-f2">Pratinjau Fase 2: Struktur Lewis dan Kepolaran</button>
+        <ul class="plain f1-list">
+          ${bossPhaseRow('bossF1', 30, 'Fase 1: Rakit Senyawa dan Elektron', 'boss-f1', bossOpen)}
+          ${bossPhaseRow('bossF2', 35, 'Fase 2: Struktur Lewis dan Kepolaran', 'boss-f2', bossOpen)}
+          ${bossPhaseRow('bossF3', 35, 'Fase 3: Detektif Zat dan Urutkan', 'boss-f3', bossOpen)}
+        </ul>
+        <p class="vis-cap">Skor Final Boss: <b>${['bossF1', 'bossF2', 'bossF3'].reduce((t, k) => t + ((Store.get()[k] || {}).best || 0), 0)}</b> / 100</p>
       </div>
-      <button class="btn btn-primary" data-go="boss" ${bossOpen ? '' : 'disabled'}>${((Store.get().sessions || {}).boss || {}).recorded === false ? 'Lanjutkan Final Boss' : bossDone ? 'Lihat hasil Final Boss' : 'Hadapi Final Boss'}</button>
     </article>`;
 
   root.innerHTML = `
