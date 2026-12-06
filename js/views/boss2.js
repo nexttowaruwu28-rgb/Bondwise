@@ -238,7 +238,8 @@ function bf2SelesaiHTML() {
     <p class="vis-cap">Skor Fase 2 tersimpan di perangkat ini.</p>
     <div class="btn-row" style="justify-content:center">
       <button class="btn btn-ghost" id="f2-again">Ulangi Fase 2</button>
-      <button class="btn btn-primary" data-go="dashboard">Kembali ke dashboard</button>
+      <button class="btn btn-primary" data-go="boss-f3">Lanjut ke Fase 3</button>
+      <button class="btn btn-ghost" data-go="dashboard">Kembali ke dashboard</button>
     </div>
   </section>`;
 }
