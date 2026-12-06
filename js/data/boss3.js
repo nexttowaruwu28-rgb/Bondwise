@@ -11,25 +11,25 @@ const BOSS_F3 = (() => {
   /* Bagian A: kasus. clues = sifat yang diamati. reasons: tiga alasan, ok = indeks alasan yang tepat. */
   const CASES = [
     { id:'k1', clues:['Padat keras tetapi rapuh.', 'Titik leleh tinggi, ± 801 °C.', 'Padat tidak menghantarkan listrik, tetapi lelehannya menghantarkan listrik.'],
-      answer:'ion', reasons:['ion-ion terikat kuat dalam kisi dan bebas bergerak saat dilelehkan', 'atom-atom netral berbagi pasangan elektron sehingga tidak ada muatan', 'elektron bebas dalam padatan dapat bergerak dan membawa arus'], ok:0,
+      answer:'ion', reasons:['atom netral saling berbagi pasangan elektron sehingga tidak ada muatan bebas', 'ion-ion terikat kuat dalam kisi dan bebas bergerak hanya saat zat dilelehkan', 'elektron bebas di dalam padatan dapat bergerak sehingga membawa arus listrik'], ok:1,
       explain:'Kristal ion tersusun dari ion yang terikat kuat. Dalam padatan ion tidak bergerak bebas, tetapi saat melebur ion bebas membawa muatan.' },
     { id:'k2', clues:['Padat keras dan rapuh.', 'Titik leleh sangat tinggi, ± 2.850 °C.', 'Lelehannya menghantarkan listrik.'],
-      answer:'ion', reasons:['gaya tarik antarion sangat kuat, sehingga diperlukan suhu tinggi untuk melelehkannya', 'molekul netral hanya tarik-menarik lemah sehingga mudah mendidih', 'lapisan logam dapat bergeser tanpa memutus ikatan'], ok:0,
+      answer:'ion', reasons:['molekul netral hanya tarik-menarik lemah antarmolekul sehingga mudah menguap', 'lapisan kation dapat bergeser tanpa memutus ikatan sehingga logam mudah ditempa', 'gaya tarik antarion yang sangat kuat sehingga perlu suhu tinggi untuk melelehkan'], ok:2,
       explain:'Titik leleh tinggi berasal dari gaya tarik antarion yang kuat dalam kisi.' },
     { id:'k3', clues:['Berwujud cair pada suhu kamar.', 'Titik didih rendah.', 'Tidak menghantarkan listrik dalam wujud apa pun.'],
-      answer:'kovalen', reasons:['gaya antarmolekul yang lemah mudah diatasi saat mendidih, dan tidak ada ion atau elektron bebas', 'ion-ion bebas bergerak dalam cairan sehingga mudah mendidih', 'elektron valensi dapat berpindah bebas antaratom'], ok:0,
+      answer:'kovalen', reasons:['ion-ion bebas bergerak dalam cairan sehingga zat mudah mendidih dan membawa arus', 'gaya antarmolekul yang lemah mudah diatasi saat mendidih dan tidak ada ion bebas', 'elektron valensi dapat berpindah bebas antaratom sehingga zat mudah menguap'], ok:1,
       explain:'Senyawa kovalen sederhana bertitik didih rendah karena gaya antarmolekulnya lemah. Tidak ada partikel bermuatan yang membawa arus.' },
     { id:'k4', clues:['Mengilap dan dapat ditempa.', 'Dapat ditarik menjadi kawat.', 'Menghantarkan listrik dengan baik dalam wujud padat.'],
-      answer:'logam', reasons:['lautan elektron bebas dapat bergerak sehingga menghantarkan listrik dalam wujud padat', 'ion-ion bebas bergerak dalam padatan sehingga menghantarkan listrik', 'atom saling berbagi pasangan elektron dalam kisi yang kaku'], ok:0,
+      answer:'logam', reasons:['ion-ion bebas bergerak dalam padatan sehingga zat menghantarkan listrik dengan baik', 'atom saling berbagi pasangan elektron dalam kisi yang kaku sehingga zat rapuh', 'lautan elektron bebas dapat bergerak sehingga menghantarkan listrik dalam wujud padat'], ok:2,
       explain:'Logam memiliki elektron bebas yang tersebar di antara kation. Elektron itulah yang menghantarkan listrik.' },
     { id:'k5', clues:['Padat keras dan rapuh.', 'Larut dalam air.', 'Larutannya menghantarkan listrik.'],
-      answer:'ion', reasons:['molekul air menarik ion sehingga gaya antarion dalam kisi teratasi dan ion bebas bergerak', 'air memberikan elektron bebas kepada zat sehingga terjadi arus', 'zat terurai menjadi molekul netral yang menghantarkan listrik'], ok:0,
+      answer:'ion', reasons:['air memberikan elektron bebas kepada zat sehingga muncul arus listrik dalam larutan', 'molekul air menarik ion sehingga ikatan dalam kisi teratasi dan ion bebas bergerak', 'zat terurai menjadi molekul netral yang bergerak bebas di dalam larutan'], ok:1,
       explain:'Ujung-ujung molekul air yang polar menarik ion dari kisi. Ion yang bebas bergerak dalam larutan membawa arus.' },
     { id:'k6', clues:['Titik leleh rendah dan mudah menguap.', 'Larutannya dalam air tidak menghantarkan listrik.', 'Padat tidak menghantarkan listrik.'],
-      answer:'kovalen', reasons:['gula dan senyawa kovalen larut sebagai molekul netral tanpa menghasilkan ion', 'ion-ion dalam larutan saling menetralkan muatan', 'air membentuk ikatan logam dengan zat terlarut'], ok:0,
+      answer:'kovalen', reasons:['ion-ion dalam larutan saling menetralkan muatan sehingga arus tidak mengalir', 'gula dan senyawa kovalen larut sebagai molekul netral tanpa menghasilkan ion bebas', 'air membentuk ikatan logam dengan zat terlarut sehingga larutan menjadi konduktor'], ok:1,
       explain:'Senyawa kovalen larut sebagai molekul utuh yang netral, sehingga tidak ada ion untuk membawa arus.' },
     { id:'k7', clues:['Mengilap dan dapat dibengkokkan.', 'Menghantarkan panas dengan baik.', 'Keras tetapi liat, tidak mudah pecah dipukul.'],
-      answer:'logam', reasons:['lapisan kation dapat bergeser tanpa memutus ikatan, sehingga logam liat', 'ion sejenis saling tolak-menolak sehingga logam rapuh', 'gaya antarmolekul yang lemah memungkinkan logam bergeser'], ok:0,
+      answer:'logam', reasons:['ion sejenis saling tolak-menolak sehingga zat keras dan mudah pecah saat dipukul', 'gaya antarmolekul yang lemah memungkinkan bagian zat bergeser saat dipukul', 'lapisan kation dapat bergeser tanpa memutus ikatan sehingga logam tidak mudah pecah'], ok:2,
       explain:'Kation logam dapat bergeser dalam lautan elektron tanpa memutus ikatan. Itulah sebabnya logam liat.' }
   ];
 
