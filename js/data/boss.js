@@ -49,7 +49,7 @@ const BOSS_F1 = (() => {
     const target = `${cation}${sub(nC)}${anion}${sub(nA)}`;
     return {
       id: `r-${cation}-${anion}`, cation, anion, nC, nA, target,
-      hint: `${cat.label} memberi ${cat.charge} muatan positif, sedangkan ${an.label} memberi ${Math.abs(an.charge)} muatan negatif. Cari jumlah tiap ion agar totalnya nol.`,
+      hint: `${cat.label} memberi ${cat.charge} muatan positif, sedangkan ${an.label} memberi ${Math.abs(an.charge)} muatan negatif. Cari jumlah tiap ion sehingga muatan positif dan muatan negatifnya sama besar. Angka kecil di bawah rumus menunjukkan jumlah ion.`,
       explain: `${nC} ${cat.label} (${fmtCharge(nC * cat.charge)}) dinetralkan oleh ${nA} ${an.label} (${fmtCharge(-nA * Math.abs(an.charge))}), sehingga rumusnya ${target}.`
     };
   }
@@ -67,7 +67,7 @@ const BOSS_F1 = (() => {
     return {
       id: `e-${donor}-${acceptor}`, donor, acceptor, nC, nA, atoms,
       title: `Pindahkan elektron dari ${who(nC, donor)} ke ${who(nA, acceptor)}`,
-      hint: 'Atom logam melepas elektron valensinya. Atom nonlogam menerima elektron sampai punya 8 elektron valensi (oktet).',
+      hint: 'Tentukan dulu atom mana yang melepas elektron (logam) dan mana yang menerima (nonlogam). Jumlah elektron yang dilepas harus sama dengan jumlah elektron yang diterima.',
       explain: `Tiap ${donor} melepas ${c} elektron: ${D.cfgAtom} menjadi ${D.cfgIon}, sehingga menjadi ${ionLabel(donor, c)}. ` +
                `Tiap ${acceptor} menerima ${a} elektron: ${A.cfgAtom} menjadi ${A.cfgIon}, sehingga menjadi ${ionLabel(acceptor, -a)}.`
     };
