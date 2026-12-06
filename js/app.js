@@ -13,7 +13,6 @@ const NAV_ALL = [
   { id:'petunjuk',  label:'Petunjuk', needsProfile:true },
   { id:'materi',    label:'Materi',   needsProfile:true },
   { id:'dashboard', label:'Misi',     needsProfile:true },
-  { id:'boss',      label:'Boss',     needsProfile:true },
   { id:'hasil',     label:'Hasil',    needsProfile:true }
 ];
 /* Rute selain NAV (halaman misi) ikut menandai menu "Misi" aktif */
