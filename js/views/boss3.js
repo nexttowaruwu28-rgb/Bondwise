@@ -240,11 +240,35 @@ function bf3Bind(root) {
     if (BF3.ti < BOSS_F3.N_TASK - 1) { BF3.ti++; bf3ResetTask(); }
     else {
       BF3.stage = 'selesai';
-      const total = bf3Total(), prev = (Store.get().bossF3 || {}).best || 0;
-      Store.update(s => { s.bossF3 = { best: Math.max(prev, total), updatedAt: Date.now() }; });
+      bossRecordPhase('bossF3', bf3Total());
       Sound.play('win');
     }
     bf3Render();
   });
   by('f3-again', () => { bf3Reset(); bf3Render(); });
+}
+
+/* ---------- Skor Final Boss per fase ----------
+   Tiap fase menyimpan skor terbaik, skor terakhir, dan jumlah percobaan (bossF1, bossF2, bossF3).
+   Skor Final Boss (maks. 100) = jumlah skor terbaik ketiga fase. Total ini dikirim ke missions.boss
+   dengan bentuk yang sama seperti sebelumnya (best, last, attempts), sehingga peringkat dan CSV tidak berubah. */
+function bossRecordPhase(key, total) {
+  Store.update(s => {
+    const p = s[key] || {};
+    s[key] = { best: Math.max(p.best || 0, total), last: total, attempts: (p.attempts || 0) + 1, updatedAt: Date.now() };
+  });
+  bossSyncTotal();
+}
+function bossSyncTotal() {
+  const s = Store.get();
+  const ph = ['bossF1', 'bossF2', 'bossF3'].map(k => s[k] || {});
+  const rec = {
+    done: ph.every(p => (p.attempts || 0) > 0),
+    best: ph.reduce((t, p) => t + (p.best || 0), 0),
+    last: ph.reduce((t, p) => t + (p.last || 0), 0),
+    attempts: Math.max(0, ...ph.map(p => p.attempts || 0)),
+    weak: ((s.missions || {}).boss || {}).weak || []
+  };
+  Store.update(x => { x.missions = x.missions || {}; x.missions.boss = rec; });
+  ClassSync.submit('boss', rec);
 }
