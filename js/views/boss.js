@@ -70,10 +70,9 @@ function bf1RakitHTML() {
   return `<section class="card f1-task">
     <p class="q-ind">Bagian A · Rakit Senyawa · soal ${BF1.ri + 1} dari ${BOSS_F1.N_RAKIT} (maks. 5 poin)</p>
     <h2 class="q-text">Rakit <b>${T.target}</b> dari ${cat.label} dan ${an.label}</h2>
-    <p class="vis-cap">Muatan total harus nol. Seret kartu ke area rakit, atau ketuk kartu untuk menambahkannya. Hanya ada satu kesempatan.</p>
+    <p class="vis-cap">Susun kation dan anion sesuai rumus senyawa. Seret kartu ke area rakit, atau ketuk kartu untuk menambahkannya. Hanya ada satu kesempatan.</p>
     <div class="ion-deck">${BOSS_F1.CARDS.map(c => `<button class="ion-card drag-src ${c.charge > 0 ? 'pos' : 'neg'}" data-card="${c.id}" data-label="${c.label}" aria-label="Kartu ${c.label}, ${c.name}"><span class="ion-lbl">${c.label}</span><small>${c.name}</small></button>`).join('')}</div>
     <div class="tray" data-tray>${chips || '<span class="tray-empty">Area rakit kosong. Seret kartu ke sini.</span>'}</div>
-    <p class="netline">Muatan total: <b>${BOSS_F1.fmtCharge(net)}</b></p>
     <div class="btn-row">
       <button class="btn btn-primary" id="r-check" ${BF1.rDone ? 'disabled' : ''}>Periksa rakitan</button>
       <button class="btn btn-ghost" id="r-clear" ${BF1.rDone ? 'disabled' : ''}>Kosongkan</button>
