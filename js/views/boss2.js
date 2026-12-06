@@ -68,7 +68,7 @@ function bf2LewisHTML() {
       <button class="btn btn-ghost" id="l-clear">Hapus semua</button>
       <button class="btn btn-ghost" id="l-hint">${BF2.lHint ? 'Sembunyikan petunjuk' : 'Petunjuk'}</button>
     </div>`}
-    ${BF2.lHint && !BF2.lDone ? `<div class="hint-box"><b>Petunjuk</b><p>Hitung dulu total elektron valensi. Setiap PEI dan PEB memakai 2 elektron. H cukup 2 elektron (duplet). Atom lain butuh 8 (oktet).</p></div>` : ''}
+    ${BF2.lHint && !BF2.lDone ? `<div class="hint-box"><b>Petunjuk</b><p>Langkah 1: hitung total elektron valensi semua atom. Langkah 2: tarik satu garis (PEI) untuk tiap ikatan, setiap garis memakai 2 elektron. Langkah 3: sisa elektron menjadi pasangan bebas (PEB) pada atom luar dulu, sampai tiap H punya 2 elektron dan atom lain punya 8.</p></div>` : ''}
     ${check}${fb}${BF2.lDone ? `<p class="vis-cap">${mol.explain}</p>` : ''}${next}
   </section>`;
 }
@@ -200,7 +200,7 @@ function bf2LabHTML() {
       <button class="btn btn-ghost" id="a-clear">Hapus panah</button>
       <button class="btn btn-ghost" id="a-hint">${BF2.aHint ? 'Sembunyikan petunjuk' : 'Petunjuk'}</button>
     </div>`}
-    ${BF2.aHint && !BF2.aDone ? `<div class="hint-box"><b>Petunjuk</b><p>Panah dipol menuju atom yang lebih elektronegatif. Jika panah-panah itu saling meniadakan karena simetris, molekulnya nonpolar.</p></div>` : ''}
+    ${BF2.aHint && !BF2.aDone ? `<div class="hint-box"><b>Petunjuk</b><p>Ujung panah menuju atom yang lebih elektronegatif (lihat nilai EN di bawah soal). Jika EN kedua atom sama, ikatan tidak diberi panah. Setelah semua panah digambar, lihat arahnya: jika saling meniadakan karena simetris, molekulnya nonpolar; jika tidak, polar.</p></div>` : ''}
     ${check}${fb}${next}
   </section>`;
 }
