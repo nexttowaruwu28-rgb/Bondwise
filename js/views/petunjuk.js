@@ -16,7 +16,8 @@ function renderPetunjuk(root) {
           <li>Buka <b>Misi</b> dan pilih salah satu dari tiga misi ikatan kimia.</li>
           <li>Jawab 5 soal pilihan ganda. Setelah memilih, kamu langsung melihat pembahasannya.</li>
           <li>Selesaikan ketiga misi untuk membuka <b>Final Boss</b>.</li>
-          <li>Kerjakan 5 soal Final Boss, lalu isi refleksi di halaman <b>Hasil</b>.</li>
+          <li>Final Boss terdiri dari tiga fase berurutan: <b>Fase 1</b> Rakit Senyawa, <b>Fase 2</b> Struktur Lewis dan Kepolaran, <b>Fase 3</b> Detektif Zat dan Urutkan. Setiap fase punya tombol <b>Petunjuk</b>, dan memakainya tidak mengurangi skor.</li>
+          <li>Setelah selesai, isi refleksi di halaman <b>Hasil</b>.</li>
         </ol>
       </section>
       <section class="card">
@@ -25,7 +26,7 @@ function renderPetunjuk(root) {
           <li>Tiap jawaban benar bernilai <b>${POINTS_PER_QUESTION} poin</b>, jadi skor maksimal tiap misi adalah <b>${POINTS_PER_QUESTION * 5}</b>.</li>
           <li>Skor minimal <b>${BADGE_MIN_SCORE}</b> memberimu badge misi.</li>
           <li>Misi boleh diulang. Soal yang muncul berbeda, tetapi indikatornya sama.</li>
-          <li>Yang dihitung adalah skor terbaikmu.</li>
+          <li>Yang dihitung adalah skor terbaikmu. Final Boss bernilai 100: Fase 1 maks 30, Fase 2 dan Fase 3 masing-masing maks 35.</li>
         </ul>
       </section>
       <section class="card">
