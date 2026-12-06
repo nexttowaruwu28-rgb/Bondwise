@@ -43,8 +43,8 @@ function mountKelas(root, ctx, cls, p) {
     if (!r.ok) { if (r.error === 'auth') { authLost(); return false; } kUI.note = r.error; kUI.ok = ''; draw(); return false; }
     cls = r.cls; kUI.note = ''; return true;
   };
-  const tabsHTML = () => `<div class="toc">${['ion', 'kovalen', 'logam', 'boss'].map(t => `<button class="chip ${kUI.tab === t ? 'on' : ''}" data-act="tab" data-tab="${t}">${TAB_NAMES[t]} (${cnt(t)})</button>`).join('')}</div>`;
-  const statusHTML = () => `<section class="card"><h3>Kesiapan soal</h3><ul class="plain">${['ion', 'kovalen', 'logam', 'boss'].map(t => {
+  const tabsHTML = () => `<div class="toc">${['ion', 'kovalen', 'logam'].map(t => `<button class="chip ${kUI.tab === t ? 'on' : ''}" data-act="tab" data-tab="${t}">${TAB_NAMES[t]} (${cnt(t)})</button>`).join('')}</div>`;
+  const statusHTML = () => `<section class="card"><h3>Kesiapan soal</h3><ul class="plain">${['ion', 'kovalen', 'logam'].map(t => {
       const n = cnt(t), okk = n >= 5 || (cls.mode === 'custom' && t === 'boss' && union3() >= 5);
       return `<li><b>${TAB_NAMES[t]}</b>: ${n} soal. ${okk ? (n >= 5 ? 'Siap.' : 'Siap, memakai gabungan soal ketiga misi.') : 'Belum lengkap, siswa mendapat soal acak dari bank.'}</li>`; }).join('')}</ul></section>`;
 
