@@ -119,8 +119,7 @@ function bf2Bind(root) {
       Object.assign(BF2, { decision: null, aDone: false, aRes: null, aFb: null, aHint: false });
     } else {
       BF2.stage = 'selesai';
-      const total = bf2Total(), prev = (Store.get().bossF2 || {}).best || 0;
-      Store.update(s => { s.bossF2 = { best: Math.max(prev, total), updatedAt: Date.now() }; });
+      bossRecordPhase('bossF2', bf2Total());
       Sound.play('win');
     }
     bf2Render();
